@@ -1,0 +1,22 @@
+name: Fetch RPK
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch io-assistant.rpk
+        run: |
+          if [ -f io-assistant.rpk ]; then echo already-present; exit 0; fi
+          curl -fsSL --retry 5 --retry-delay 5 -A Mozilla/5.0 -o io-assistant.rpk "https://tmpfiles.org/dl/1797286817.0d7ce767d4c0aa71/wfADCz8JHNXQ/io-assistant.rpk"
+          echo "b1c3f551dbdf30ea3b4c71bfa4eca8223c360122501287076c222c3c1b80dce2  io-assistant.rpk" | sha256sum -c -
+          test "$(stat -c%s io-assistant.rpk)" = "18602"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add io-assistant.rpk
+          git commit -m "Add io-assistant.rpk (18,602 bytes)"
+          git push
