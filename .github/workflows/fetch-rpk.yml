@@ -11,13 +11,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch io-assistant.rpk
         run: |
-          curl -fsSL --retry 5 --retry-delay 5 -A Mozilla/5.0 -o io-assistant.rpk.new "https://tmpfiles.org/dl/1797444795.61a1f8e6a0868d8c/wDAq2KCztGBx/io-assistant.rpk"
-          echo "4bce850387da2793c0c90d24ec5c0b8bf8861a0ccfa1c4c3492a0f1b28f3e3f4  io-assistant.rpk.new" | sha256sum -c -
-          test "$(stat -c%s io-assistant.rpk.new)" = "20250"
+          curl -fsSL --retry 5 --retry-delay 5 -A Mozilla/5.0 -o io-assistant.rpk.new "https://tmpfiles.org/dl/1797446296.a85d33a28fcf8e22/wkAS2grPJLZX/io-assistant.rpk"
+          echo "3cc37e8720e02c78877ffeb86226f3c9433f85c94134666a8e8d6479322fbf52  io-assistant.rpk.new" | sha256sum -c -
+          test "$(stat -c%s io-assistant.rpk.new)" = "22462"
           mv io-assistant.rpk.new io-assistant.rpk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add io-assistant.rpk
           if git diff --cached --quiet; then echo no-change; exit 0; fi
-          git commit -m "Update io-assistant.rpk to wake-word build (20,250 bytes)"
+          git commit -m "Update io-assistant.rpk to automation build (22,462 bytes)"
           git push
